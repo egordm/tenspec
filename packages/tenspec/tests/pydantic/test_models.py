@@ -92,7 +92,7 @@ def test_default_accepted_when_shapes_match() -> None:
 
 
 def test_default_rejected_when_shapes_differ() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Pair(left=np.ones(2))
 
@@ -162,7 +162,7 @@ def test_mismatched_fields_rejected_when_build_setting_varies(
         left: Float[Shape["rows"]]
         right: Float[Shape["rows"]] = Field(default_factory=lambda: np.ones(3))
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Related(left=np.ones(2))
 
@@ -176,26 +176,29 @@ def test_caller_hook_accepts_when_check_passes() -> None:
 
 
 def test_caller_hook_rejects_when_check_fails() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="all-zero block"):
         Composed(values=np.zeros(2))
 
 
 def test_inherited_validator_accepts_when_check_passes() -> None:
+    # Arrange
+    values = np.ones(2)
+
     # Act
-    model = Sized(label="ok", values=np.ones(2))
+    model = Sized(label="ok", values=values)
 
     # Assert
-    assert model.label == "ok"
+    assert model.values is values
 
 
 def test_inherited_validator_rejects_when_check_fails() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="too long"):
         Sized(label="far too long", values=np.ones(2))
 
 
-def test_refuses_property_outside_the_alias() -> None:
+def test_model_refuses_property_when_it_stands_outside_the_alias() -> None:
     # Act & Assert
     with pytest.raises(AnnotationError, match="Finite is a Tenspec property"):
 
@@ -203,7 +206,7 @@ def test_refuses_property_outside_the_alias() -> None:
             values: Annotated[Float[Shape["rows"]], Finite]
 
 
-def test_refuses_transform_outside_the_alias() -> None:
+def test_model_refuses_transform_when_it_stands_outside_the_alias() -> None:
     # Act & Assert
     with pytest.raises(AnnotationError, match="CopyReadOnly is a Tenspec transform"):
 

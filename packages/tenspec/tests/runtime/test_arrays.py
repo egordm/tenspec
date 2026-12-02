@@ -41,7 +41,7 @@ def test_common_name_resolved_when_only_another_library_has_a_permitted_format()
     assert resolved is NumpyFinite
 
 
-def test_caller_property_resolved_to_itself() -> None:
+def test_caller_property_resolved_to_itself_when_its_domain_is_permitted() -> None:
     # Act
     resolved = NUMPY_ARRAYS.resolve_property(
         Float64Only, permitted_formats=frozenset({DTypeId.FLOAT64})
@@ -65,7 +65,7 @@ def test_caller_property_resolved_to_itself() -> None:
 def test_property_refused_when_this_backend_cannot_run_it(
     declared: type[PropertyMarker], permitted: frozenset[DTypeId], refusal: str
 ) -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match=refusal):
         NUMPY_ARRAYS.resolve_property(declared, permitted_formats=permitted)
 

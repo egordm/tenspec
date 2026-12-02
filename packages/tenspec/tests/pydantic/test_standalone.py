@@ -51,7 +51,7 @@ def test_mismatch_rejected_when_schema_reused() -> None:
     pair = tuple[Float[Shape["rows"]], Float[Shape["rows"]]]
     validate((np.ones(3), np.ones(3)), pair)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=3"):
         validate((np.ones(3), np.ones(4)), pair)
 
@@ -62,7 +62,7 @@ def test_changed_values_checked_when_schema_reused() -> None:
     validate(values, Float[Shape["rows"], Finite])
     values[1] = np.inf
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="Finite"):
         validate(values, Float[Shape["rows"], Finite])
 
@@ -101,7 +101,7 @@ def test_constraints_checked_when_metadata_unhashable() -> None:
     # Arrange
     declaration = Annotated[Float[Shape["rows"], Finite], ["a note the caller owns"]]
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="Finite"):
         validate(np.array([np.nan]), declaration)
 
@@ -114,7 +114,7 @@ def test_constraints_checked_when_metadata_unhashable() -> None:
     ],
 )
 def test_title_names_the_declaration_when_it_carries_a_name(declaration: Any, title: str) -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError) as refusal:
         validate(np.ones(3), declaration)
 
@@ -127,7 +127,7 @@ def test_title_falls_back_when_declaration_is_a_tuple() -> None:
     # Arrange
     pair = tuple[Float[Shape["rows"]], Float[Shape["rows"]]]
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError) as refusal:
         validate((np.ones(3), np.ones(4)), pair)
 
@@ -146,7 +146,7 @@ def test_title_applied_when_annotation_unhashable() -> None:
     declaration = Annotated[Float[Shape["rows cols"]], ["a note the caller owns"]]
     prepared_adapter.cache_clear()
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError) as refusal:
         validate(np.ones(3), declaration)
 
@@ -157,7 +157,7 @@ def test_title_applied_when_annotation_unhashable() -> None:
 
 
 def test_title_unchanged_when_declaration_has_no_tensor() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError) as refusal:
         validate("text", int)
 
@@ -165,7 +165,7 @@ def test_title_unchanged_when_declaration_has_no_tensor() -> None:
     assert refusal.value.title == "int"
 
 
-def test_refuses_property_outside_the_alias() -> None:
+def test_standalone_refuses_property_when_it_stands_outside_the_alias() -> None:
     # Arrange
     declaration = Annotated[Float[Shape["rows"]], Finite]
 
@@ -174,7 +174,7 @@ def test_refuses_property_outside_the_alias() -> None:
         validate(np.array([np.inf]), declaration)
 
 
-def test_refuses_transform_outside_the_alias() -> None:
+def test_standalone_refuses_transform_when_it_stands_outside_the_alias() -> None:
     # Arrange
     declaration = Annotated[Float[Shape["rows"]], CopyReadOnly]
 

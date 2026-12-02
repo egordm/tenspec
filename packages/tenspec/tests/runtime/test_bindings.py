@@ -21,7 +21,7 @@ def test_merge_atomic_when_candidate_disagrees_with_existing_fact() -> None:
     candidate.bind_dimension("new", 9)
     candidate.bind_dimension("rows", 3)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch, match="rows=2"):
         bindings.merge(candidate)
 
@@ -30,18 +30,20 @@ def test_merge_atomic_when_candidate_disagrees_with_existing_fact() -> None:
 
 
 def test_lookup_fails_when_no_scope() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(BindingError) as refusal:
         axis_size("rows")
 
+    # Assert
     assert refusal.value.reason is BindingReason.NO_SCOPE
 
 
 def test_lookup_fails_when_name_unbound() -> None:
-    # Act and Assert
+    # Act & Assert
     with validation_scope(), pytest.raises(BindingError) as refusal:
         axis_size("rows")
 
+    # Assert
     assert refusal.value.reason is BindingReason.UNBOUND
     assert refusal.value.name == "rows"
 
@@ -51,15 +53,16 @@ def test_lookup_fails_when_name_variadic() -> None:
     bindings = Bindings()
     bindings.bind_dimension("batch", (2, 3))
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(BindingError) as refusal:
         bindings.axis_size("batch")
 
+    # Assert
     assert refusal.value.reason is BindingReason.NOT_SCALAR
 
 
 def test_outer_scope_restored_when_inner_scope_fails() -> None:
-    # Act and Assert
+    # Act & Assert
     with validation_scope() as outer:
         outer.bind_dimension("rows", 2)
 

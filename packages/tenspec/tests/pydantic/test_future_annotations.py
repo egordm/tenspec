@@ -32,7 +32,7 @@ def widen(values: Float[Shape["rows"]]) -> Float[Shape["rows"]]:
 
 
 def test_return_rejected_when_extent_differs() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         widen(np.ones(2))
 
@@ -46,7 +46,7 @@ def test_fields_accepted_when_shapes_match() -> None:
 
 
 def test_fields_rejected_when_shapes_differ() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Pair(left=np.ones(2), right=np.ones(5))
 
@@ -74,7 +74,7 @@ def test_local_alias_rejected_when_shapes_differ() -> None:
         left: Block
         right: Block
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Aliased(left=np.ones(2), right=np.ones(5))
 
@@ -104,7 +104,7 @@ def test_forward_alias_rejected_when_shapes_differ() -> None:
     Later = Float[Shape["rows"]]  # noqa: N806  a local type alias keeps type case.
     Deferred.model_rebuild(_types_namespace={"Later": Later})
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Deferred(left=np.ones(2), right=np.ones(5))
 

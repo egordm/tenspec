@@ -37,7 +37,7 @@ TWO_PLACEMENTS = tuple[Float[Shape["a"], Placement], Float[Shape["b"], Placement
 
 
 def test_finite_unavailable_when_tensor_meta() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ConstraintEvaluationError, match="metadata alone"):
         validate(torch.ones(3, device="meta"), Float[Shape["rows"], Finite])
 
@@ -47,7 +47,7 @@ def test_finite_unavailable_when_tensor_fake() -> None:
     with FakeTensorMode():
         fake = torch.ones(3)
 
-        # Act and Assert
+        # Act & Assert
         with pytest.raises(ConstraintEvaluationError, match="metadata alone"):
             validate(fake, Float[Shape["rows"], Finite])
 
@@ -57,13 +57,13 @@ def test_materialized_rejected_when_tensor_fake() -> None:
     with FakeTensorMode():
         fake = torch.ones(3)
 
-        # Act and Assert
+        # Act & Assert
         with pytest.raises(ValidationError, match="Materialized"):
             validate(fake, Float[Shape["rows"], Materialized])
 
 
 def test_custom_property_refused_when_its_own_rule_fails() -> None:
-    # Act and Assert  A Torch caller's own check reaches the tensor through one shared path.
+    # Act & Assert  A Torch caller's own check reaches the tensor through one shared path.
     with pytest.raises(ValidationError, match="no entry may be positive"):
         validate(torch.ones(3), Float[Shape["rows"], NonPositive])
 
@@ -102,7 +102,7 @@ def test_device_accepted_when_cpu_required() -> None:
 
 
 def test_device_rejected_when_kind_differs() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="device cuda"):
         validate(torch.ones(3), Float[Shape["rows"], CUDA])
 
@@ -123,25 +123,25 @@ def test_operand_rejected_when_devices_differ() -> None:
     # Arrange
     on_cpu, on_meta = torch.ones(2), torch.ones(3, device="meta")
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="device cpu for Placement"):
         validate((on_cpu, on_meta), TWO_PLACEMENTS)
 
 
 def test_declaration_rejected_when_device_kind_unspecified() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="Name a kind"):
         validate(torch.ones(3), Float[Shape["rows"], Device])
 
 
 def test_device_rejected_when_variable_bound_differs() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="device cuda"):
         validate(torch.ones(3), Float[Shape["rows"], OnCuda])
 
 
 def test_declaration_rejected_when_device_bounds_conflict() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="contradicts"):
         validate(torch.ones(3), Float[Shape["rows"], CPU, OnCuda])
 
@@ -161,7 +161,7 @@ def test_refusal_names_the_empty_axes_when_tensor_holds_no_elements(
     # Arrange
     values = torch.zeros(extent, device=device)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch) as refusal:
         NonEmpty.validate(values)
 

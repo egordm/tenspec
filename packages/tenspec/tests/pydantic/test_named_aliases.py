@@ -74,25 +74,25 @@ def test_argument_refused_when_alias_rank_differs() -> None:
     # Arrange
     scores = np.ones(3)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="expected rank 2"):
         heads(scores)
 
 
 def test_default_refused_when_alias_declares_parameter() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="expected rank 1"):
         widths()
 
 
 def test_fields_related_when_alias_names_shared_axis() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         Block(left=np.ones(2), right=np.ones(5))
 
 
 def test_value_refused_when_alias_names_declaration() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="expected rank 2"):
         validate(np.ones((4, 5, 6)), Scores)
 
@@ -117,7 +117,7 @@ def test_none_accepted_when_alias_wraps_optional_declaration() -> None:
 
 
 def test_items_related_when_alias_wraps_tuple() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         validate((np.ones(2), np.ones(5)), RowPair)
 
@@ -132,7 +132,7 @@ def test_declaration_checked_before_caller_validator_when_alias_wrapped() -> Non
 
     type Wrapped = Annotated[Row, AfterValidator(record)]
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="float64"):
         validate(np.ones(2, dtype=np.float32), Wrapped)
 
@@ -188,6 +188,6 @@ def test_alias_preserved_when_ordinary_alias_contains_itself() -> None:
 
 
 def test_alias_refused_when_tensor_alias_contains_itself() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="contains itself"):
         validate((np.ones(2), ()), Chain)
