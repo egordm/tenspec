@@ -84,6 +84,6 @@ def test_expression_text_preserved_when_shape_parsed() -> None:
     ],
 )
 def test_shape_rejected_when_syntax_unsupported(shape: str, refusal: str) -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match=refusal):
         parse_shape(shape)

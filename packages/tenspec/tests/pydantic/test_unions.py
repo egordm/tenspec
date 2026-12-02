@@ -130,7 +130,7 @@ def test_all_errors_preserved_when_no_arm_accepts() -> None:
         config=ConfigDict(strict=True, arbitrary_types_allowed=True),
     )
 
-    # Act and Assert
+    # Act & Assert
     with validation_scope() as bindings:
         bindings.bind_dimension("existing", 7)
         with pytest.raises(ValidationError) as refused:
@@ -164,7 +164,7 @@ def test_known_axis_enforced_when_alternative_follows_argument() -> None:
     def related(first: Float[Shape["rows hidden"]], second: Either) -> int:
         return axis_size("rows") + first.shape[1] + second.shape[1]
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         related(np.ones((2, 3)), torch.ones((5, 3)))
 
@@ -204,6 +204,6 @@ def test_inspection_error_propagates_when_an_arm_cannot_read_values() -> None:
     # Arrange
     values = torch.ones(3, device="meta")
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ConstraintEvaluationError, match="metadata alone"):
         validate(values, TorchFloat[Shape["rows"], Finite] | TorchFloat[Shape["rows"]])

@@ -132,7 +132,7 @@ def test_call_rejected_when_shared_axis_differs() -> None:
     # Arrange
     values = np.ones((2, 3), dtype=np.float32)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="cols=3"):
         weigh(values, np.ones((4,), dtype=np.float32))
 
@@ -141,7 +141,7 @@ def test_call_rejected_when_shared_dtype_differs() -> None:
     # Arrange
     values = np.ones((2, 3), dtype=np.float32)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="float32"):
         weigh(values, np.ones((3,), dtype=np.float64))
 
@@ -152,7 +152,7 @@ def test_return_rejected_when_extent_differs() -> None:
     def widen(values: Float[Shape["rows"]]) -> Float[Shape["rows"]]:
         return np.concatenate([values, values])
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         widen(np.ones(2, dtype=np.float32))
 
@@ -204,13 +204,13 @@ def test_field_identity_preserved_when_shapes_match() -> None:
 
 
 def test_model_rejected_when_shared_axis_differs() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="steps=2"):
         HeadMeasurements(source=np.zeros((2, 4)), background=np.zeros((5, 4)))
 
 
 def test_model_rejected_when_field_nonfinite() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="Finite"):
         HeadMeasurements(source=np.full((2, 4), np.nan), background=np.zeros((2, 4)))
 
@@ -243,7 +243,7 @@ def test_operand_identity_preserved_when_shapes_match() -> None:
 
 
 def test_operands_rejected_when_shared_axis_differs() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="keys=7"):
         validate((torch.ones(4, 7), torch.ones(2, 5, 8)), RELATED_OPERANDS)
 
@@ -275,7 +275,7 @@ def test_call_rejected_when_caller_check_refuses() -> None:
     # Arrange
     positive = np.array([[0.5, -1.0], [-2.0, -0.5]])
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="no entry may be positive"):
         logit_targets(positive)
 
@@ -292,13 +292,13 @@ def test_caller_check_reached_when_declaration_is_standalone() -> None:
 
 
 def test_declaration_rejected_when_caller_check_needs_a_wider_scalar() -> None:
-    # Act and Assert  NonPositive reads floating values, so an integer alias cannot run it.
+    # Act & Assert  NonPositive reads floating values, so an integer alias cannot run it.
     with pytest.raises(AnnotationError, match="does not guarantee the scalar domain"):
         validate(np.ones(2, dtype=np.int64), Int[Shape["rows"], NonPositive])
 
 
 def test_call_rejected_when_narrowed_variable_bound_differs() -> None:
-    # Act and Assert  The Float alias permits float32, and the bound of Exact does not.
+    # Act & Assert  The Float alias permits float32, and the bound of Exact does not.
     with pytest.raises(ValidationError, match="dtype floating that Exact narrows to float64"):
         scale64(np.ones(2, dtype=np.float32))
 
@@ -328,11 +328,11 @@ def test_stored_copy_returned_when_declaration_names_a_transform() -> None:
     assert source.flags.writeable
 
 
-def test_caller_check_still_refuses_after_the_copy() -> None:
+def test_caller_check_still_refuses_when_the_copy_runs_first() -> None:
     # Arrange
     positive = np.array([[0.5, -1.0]])
 
-    # Act and Assert  The copy runs first, and NonPositive then reads its values.
+    # Act & Assert  The copy runs first, and NonPositive then reads its values.
     with pytest.raises(ValidationError, match="no entry may be positive"):
         validate(positive, StoredLogProbs)
 

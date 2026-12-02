@@ -95,10 +95,13 @@ def test_array_identity_preserved_when_shape_matches(bindings: Bindings) -> None
 def test_bindings_unchanged_when_array_rejected(
     values: Any, wanted: TensorType, message: str, bindings: Bindings
 ) -> None:
-    # Act and Assert
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert
     with pytest.raises(TensorMismatch, match=message):
         validate_array(values, tensor_type=wanted, backend=NUMPY_ARRAYS, bindings=bindings)
 
+    # Assert
     assert bindings.dimensions == {}
 
 
@@ -106,7 +109,7 @@ def test_prior_bindings_preserved_when_operand_rejected(bindings: Bindings) -> N
     # Arrange
     bindings.bind_dimension("rows", 2)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch):
         validate_array(
             np.ones((5, 3)),
@@ -115,10 +118,13 @@ def test_prior_bindings_preserved_when_operand_rejected(bindings: Bindings) -> N
             bindings=bindings,
         )
 
+    # Assert
     assert bindings.dimensions == {"rows": 2}
 
 
 def test_group_bound_when_rank_sufficient(bindings: Bindings) -> None:
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
     # Act
     validate_array(
         np.ones((2, 3, 4)),
@@ -135,7 +141,7 @@ def test_operand_rejected_when_group_differs(bindings: Bindings) -> None:
     # Arrange
     bindings.bind_dimension("batch", (2, 3))
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch, match=r"batch=\(2, 3\)"):
         validate_array(
             np.ones((5, 4)),
@@ -148,6 +154,8 @@ def test_operand_rejected_when_group_differs(bindings: Bindings) -> None:
 def test_axis_unbound_when_broadcast_extent_one(
     bindings: Bindings,
 ) -> None:
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
     # Act
     validate_array(
         np.ones((1, 3)),
@@ -183,7 +191,7 @@ def test_expression_rejected_when_extent_differs(bindings: Bindings) -> None:
     # Arrange
     bindings.bind_dimension("width", 3)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch, match=r"2\*width=6"):
         validate_array(
             np.ones(5),
@@ -196,7 +204,9 @@ def test_expression_rejected_when_extent_differs(bindings: Bindings) -> None:
 def test_expression_fails_when_name_unbound(
     bindings: Bindings,
 ) -> None:
-    # Act and Assert
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert
     with pytest.raises(BindingError) as refusal:
         validate_array(
             np.ones(6),
@@ -205,6 +215,7 @@ def test_expression_fails_when_name_unbound(
             bindings=bindings,
         )
 
+    # Assert
     assert refusal.value.reason is BindingReason.UNBOUND
 
 
@@ -229,10 +240,13 @@ def test_expression_fails_when_name_unbound(
 def test_requirement_rejected_when_backend_unsupported(
     values: Any, wanted: TensorType, backend: ArrayBackend[Any], message: str, bindings: Bindings
 ) -> None:
-    # Act and Assert
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert
     with pytest.raises(AnnotationError, match=message):
         validate_array(values, tensor_type=wanted, backend=backend, bindings=bindings)
 
+    # Assert
     assert bindings.dimensions == {}
 
 
@@ -258,14 +272,16 @@ class ObservedArray(np.ndarray):
         raise AssertionError("the check read the array before refusing the declaration")
 
 
-def test_declaration_refused_before_the_array_is_read(bindings: Bindings) -> None:
+def test_declaration_refused_before_the_array_is_read_when_variable_bound_excludes_family(
+    bindings: Bindings,
+) -> None:
     # Arrange  An integer alias whose variable bound permits float64 alone.
     impossible = TensorType(
         shape=parse_shape("rows"),
         dtype=DTypeRequirement(permitted=DTypeFamily.INTEGER, variable=Impossible),
     )
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="permits no scalar format"):
         validate_array(
             np.ones(2).view(ObservedArray),
@@ -346,7 +362,9 @@ class ToMeta(TorchTransform):
 def test_transform_refused_when_a_structural_fact_changed(
     values: Any, wanted: TensorType, backend: ArrayBackend[Any], fact: str, bindings: Bindings
 ) -> None:
-    # Act and Assert
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert
     with pytest.raises(TransformContractError, match=fact):
         validate_array(values, tensor_type=wanted, backend=backend, bindings=bindings)
 
@@ -355,7 +373,9 @@ def test_transform_refused_when_a_structural_fact_changed(
 
 
 def test_transform_not_reached_when_input_structure_wrong(bindings: Bindings) -> None:
-    # Act and Assert  The rank check refuses first, so Tripwire never runs.
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert  The rank check refuses first, so Tripwire never runs.
     with pytest.raises(TensorMismatch, match="rank 2"):
         validate_array(
             np.ones(3),
@@ -368,7 +388,9 @@ def test_transform_not_reached_when_input_structure_wrong(bindings: Bindings) ->
 def test_later_transform_not_reached_when_earlier_one_broke_its_contract(
     bindings: Bindings,
 ) -> None:
-    # Act and Assert  Reshape fails, so Tripwire never receives its result.
+    # Arrange  The `bindings` fixture supplies a boundary with nothing committed.
+
+    # Act & Assert  Reshape fails, so Tripwire never receives its result.
     with pytest.raises(TransformContractError, match="shape"):
         validate_array(
             np.ones((2, 2)),
@@ -382,7 +404,7 @@ def test_prior_bindings_preserved_when_transform_fails(bindings: Bindings) -> No
     # Arrange
     bindings.bind_dimension("rows", 2)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TransformContractError):
         validate_array(
             np.ones((2, 2)),
@@ -399,7 +421,7 @@ def test_bindings_uncommitted_when_property_refuses_after_a_copy(bindings: Bindi
     # Arrange  The copy succeeds, and Finite then refuses the values it holds.
     values = np.array([[1.0, np.inf]])
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch, match="Finite"):
         validate_array(
             values,
@@ -431,7 +453,7 @@ def test_transform_refused_when_it_changed_its_input_in_place(bindings: Bindings
     # Arrange
     values = torch.ones(2, 2)
 
-    # Act and Assert  The facts are read before the call, so both sides cannot move together.
+    # Act & Assert  The facts are read before the call, so both sides cannot move together.
     with pytest.raises(TransformContractError, match="shape"):
         validate_array(
             values,
@@ -470,7 +492,7 @@ def test_later_value_still_refused_when_resolution_is_warm(bindings: Bindings) -
     wanted = tensor_requirement("rows cols", transforms=(CopyReadOnly,), properties=(Finite,))
     validate_array(np.ones((2, 2)), tensor_type=wanted, backend=NUMPY_ARRAYS, bindings=Bindings())
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch, match="Finite"):
         validate_array(
             np.array([[1.0, np.inf]]),
@@ -532,7 +554,7 @@ def test_later_value_checked_on_its_own_when_validator_reused() -> None:
     shared = Bindings()
     validator.validate(np.ones((2, 3)), bindings=shared)
 
-    # Act and Assert  The second array is refused on its own values.
+    # Act & Assert  The second array is refused on its own values.
     with pytest.raises(TensorMismatch, match="Finite"):
         validator.validate(np.array([[1.0, np.inf, 2.0], [1.0, 2.0, 3.0]]), bindings=shared)
 
@@ -556,12 +578,12 @@ def test_later_bindings_independent_when_validator_reused() -> None:
     assert later.dimensions == {"rows": 5, "cols": 7}
 
 
-def test_prepared_state_refuses_assignment() -> None:
+def test_prepared_state_refuses_assignment_when_caller_reassigns_a_field() -> None:
     # Arrange
     validator = ArrayValidator(
         tensor_type=tensor_requirement("rows", properties=(Finite,)), backend=NUMPY_ARRAYS
     )
 
-    # Act and Assert  A deliberate caller error: the runtime refusal is what this proves.
+    # Act & Assert  A deliberate caller error: the runtime refusal is what this proves.
     with pytest.raises(FrozenInstanceError):
         validator.properties = ()  # ty: ignore[invalid-assignment]

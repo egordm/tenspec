@@ -38,7 +38,7 @@ def test_array_accepted_when_properties_match() -> None:
 
 
 def test_array_rejected_when_readonly_required_but_writeable() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="ReadOnly"):
         validate(np.ones(3), Float[Shape["rows"], ReadOnly])
 
@@ -59,13 +59,13 @@ def test_array_unchanged_when_validation_passes() -> None:
 
 
 def test_declaration_rejected_when_property_belongs_to_numpy_alone() -> None:
-    # Act and Assert  ReadOnly is a NumPy property, so a Torch declaration cannot run it.
+    # Act & Assert  ReadOnly is a NumPy property, so a Torch declaration cannot run it.
     with pytest.raises(AnnotationError, match="not a Torch operation"):
         validate(np.ones(3), TorchFloat[Shape["rows"], ReadOnly])
 
 
 def test_declaration_rejected_when_device_specified() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="places no array"):
         validate(np.ones(3), Float[Shape["rows"], CPU])
 
@@ -100,18 +100,18 @@ class AnyFloating(ArrayProperty[np.floating[Any]]):
     ids=["a fixed precision", "an unresolved precision", "one restricted of two"],
 )
 def test_scalar_formats_refused_when_family_carries_a_precision(scalar: Any) -> None:
-    # Act and Assert  Widening any of these would hand float32 to a float64 check.
+    # Act & Assert  Widening any of these would hand float32 to a float64 check.
     with pytest.raises(AnnotationError, match="names a precision"):
         scalar_formats(scalar)
 
 
 def test_property_refused_when_its_declared_family_carries_a_precision() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="names a precision"):
         NUMPY_ARRAYS.operation_formats(Precision64)
 
 
-def test_family_with_any_covers_every_floating_format() -> None:
+def test_family_covers_every_floating_format_when_its_precision_is_any() -> None:
     # Act
     accepted = NUMPY_ARRAYS.operation_formats(AnyFloating)
 
@@ -127,7 +127,7 @@ def test_complex_family_covered_when_both_precisions_are_any() -> None:
     assert accepted == {DTypeId.COMPLEX64, DTypeId.COMPLEX128}
 
 
-def test_copy_owns_separate_storage_and_leaves_input_unchanged() -> None:
+def test_copy_owns_separate_storage_and_leaves_input_unchanged_when_transform_applied() -> None:
     # Arrange
     source = np.ones((2, 2))
 
@@ -155,7 +155,7 @@ def test_refusal_names_the_empty_axes_when_array_holds_no_elements(
     # Arrange
     values = np.zeros(extent)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(TensorMismatch) as refusal:
         NumpyNonEmpty.validate(values)
 

@@ -62,7 +62,7 @@ ACCEPTED = 0
 
 
 @pytest.mark.parametrize("argv", CHECKERS.values(), ids=CHECKERS)
-def test_a_checker_accepts_the_caller(argv: tuple[str, ...]) -> None:
+def test_checker_accepts_the_caller_when_it_declares_only_valid_uses(argv: tuple[str, ...]) -> None:
     # Act
     run = subprocess.run(argv, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=False)
 

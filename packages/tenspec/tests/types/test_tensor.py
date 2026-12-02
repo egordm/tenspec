@@ -29,7 +29,7 @@ class NotATransform:
     ids=["a class of no interface", "an instance rather than a class"],
 )
 def test_transform_refused_when_the_field_value_is_malformed(declared: Any) -> None:
-    # Act and Assert  The ancestry rule reads a method resolution order, so a value that
+    # Act & Assert  The ancestry rule reads a method resolution order, so a value that
     # has none is refused before it is asked for one.
     with pytest.raises(ValidationError, match="is not a transform"):
         TensorType(

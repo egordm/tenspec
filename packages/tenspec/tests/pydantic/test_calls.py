@@ -70,7 +70,7 @@ def test_default_used_when_shapes_match() -> None:
 
 
 def test_default_rejected_when_shapes_differ() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="rows=2"):
         pair(np.ones(2))
 
@@ -115,7 +115,7 @@ def test_receiver_type_returned_when_self_declared(
 
 
 def test_return_rejected_when_self_type_wrong() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError):
         Broken.fit(np.ones(3))
 
@@ -213,7 +213,7 @@ def test_default_copied_again_when_its_declaration_names_a_transform() -> None:
     assert shared.flags.writeable
 
 
-def test_refuses_property_outside_the_alias() -> None:
+def test_decorator_refuses_property_when_it_stands_outside_the_alias() -> None:
     # Act & Assert
     with pytest.raises(AnnotationError, match="Finite is a Tenspec property"):
 
@@ -222,7 +222,7 @@ def test_refuses_property_outside_the_alias() -> None:
             return values.shape[0]
 
 
-def test_refuses_transform_outside_the_alias() -> None:
+def test_decorator_refuses_transform_when_it_stands_outside_the_alias() -> None:
     # Act & Assert
     with pytest.raises(AnnotationError, match="CopyReadOnly is a Tenspec transform"):
 
@@ -268,9 +268,7 @@ def decoration() -> object:
 def test_caller_locals_released_when_checked_schema_built_inside_caller(
     build: Callable[[], object],
 ) -> None:
-    # Arrange: the parametrized `build` runs one cold checked build inside the caller
-
-    # Act
+    # Act  The parametrized `build` runs one cold checked build inside the caller.
     released, built = caller_holding(build)
     gc.collect()
 

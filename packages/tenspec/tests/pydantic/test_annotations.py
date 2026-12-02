@@ -41,7 +41,7 @@ def batch_size(
 
 
 def test_schema_rejected_when_declaration_unprepared() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="no entry point prepared"):
         TypeAdapter(Float[Shape["rows"]], config={"arbitrary_types_allowed": True})
 
@@ -68,37 +68,37 @@ def test_declaration_unchanged_when_prepared() -> None:
 
 
 def test_declaration_rejected_when_shape_missing() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="needs a shape"):
         validate(np.ones(3), Float)
 
 
 def test_declaration_rejected_when_first_argument_not_shape() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="must be Shape"):
         validate(np.ones(3), Float[Finite])
 
 
 def test_declaration_rejected_when_dtype_variables_conflict() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="at most one dtype variable"):
         validate(np.ones(3), Float[Shape["rows"], Scalar, Other])
 
 
 def test_declaration_rejected_when_dtype_bound_excludes_alias() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="no scalar format"):
         validate(np.ones(2, dtype=np.int32), Int[Shape["rows"], Scalar])
 
 
 def test_declaration_rejected_when_variable_unbounded() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="must be bound to DType"):
         validate(np.ones(2), Float[Shape["rows"], Unbounded])
 
 
 def test_decorator_rejected_when_function_async() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="async"):
 
         @checked
@@ -131,7 +131,7 @@ def test_optional_array_rejected_when_shapes_differ() -> None:
     # Arrange
     values = np.ones((2, 3), dtype=np.float32)
 
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(ValidationError, match="batch=2"):
         batch_size(values, np.zeros((5, 3), dtype=np.float32))
 
@@ -163,7 +163,7 @@ def test_union_accepted_when_wrapper_prepares_array() -> None:
 
 
 def test_union_rejected_when_tensor_mixed_with_ordinary_type() -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError, match="ordinary non-tensor"):
         validate(np.ones(2), Float[Shape["rows"]] | int)
 
@@ -211,7 +211,7 @@ def test_array_preserved_when_after_validator_observes() -> None:
 
 
 def test_declaration_rejected_when_transform_follows_a_property() -> None:
-    # Act and Assert  Preparation splits the two sequences, so the order must be right.
+    # Act & Assert  Preparation splits the two sequences, so the order must be right.
     with pytest.raises(AnnotationError, match="before its properties"):
         validate(np.ones(2), Float64[Shape["rows"], NonEmpty, CopyReadOnly])
 
@@ -299,7 +299,7 @@ def test_outer_validators_keep_their_order_when_a_transform_runs() -> None:
 
 
 def test_transform_contract_error_raised_when_a_transform_breaks_it() -> None:
-    # Act and Assert  A broken structural guarantee is not a value mismatch, so it keeps
+    # Act & Assert  A broken structural guarantee is not a value mismatch, so it keeps
     # its own type through the Pydantic boundary rather than arrive as a ValidationError.
     with pytest.raises(TransformContractError, match="shape"):
         validate(np.ones((2, 2)), Float64[Shape["rows cols"], Reshape])

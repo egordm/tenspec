@@ -58,7 +58,7 @@ def test_shape_accepted_when_in_shared_grammar(declaration: str) -> None:
 
 @pytest.mark.parametrize("declaration", REFUSED_BY_BOTH)
 def test_shape_rejected_when_both_grammars_exclude_it(declaration: str) -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError):
         parse_shape(declaration)
 
@@ -67,6 +67,6 @@ def test_shape_rejected_when_both_grammars_exclude_it(declaration: str) -> None:
 def test_shape_rejected_when_outside_supported_subset(
     declaration: str,
 ) -> None:
-    # Act and Assert
+    # Act & Assert
     with pytest.raises(AnnotationError):
         parse_shape(declaration)
