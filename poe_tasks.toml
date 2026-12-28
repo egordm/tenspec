@@ -4,23 +4,23 @@
 
 [tool.poe.tasks.lint]
 help = "Lint all packages with ruff"
-cmd = "ruff check packages docs checks tests scripts"
+cmd = "ruff check packages docs checks tests"
 
 [tool.poe.tasks.lint-fix]
 help = "Lint all packages and apply ruff's safe fixes"
-cmd = "ruff check --fix packages docs checks tests scripts"
+cmd = "ruff check --fix packages docs checks tests"
 
 [tool.poe.tasks.format]
 help = "Format all packages with ruff"
-cmd = "ruff format packages docs checks tests scripts"
+cmd = "ruff format packages docs checks tests"
 
 [tool.poe.tasks.format-check]
 help = "Check formatting across all packages without writing"
-cmd = "ruff format --check packages docs checks tests scripts"
+cmd = "ruff format --check packages docs checks tests"
 
 [tool.poe.tasks.typecheck]
 help = "Type-check all packages with ty"
-cmd = "ty check packages docs checks tests scripts"
+cmd = "ty check packages docs checks tests"
 
 [tool.poe.tasks.test]
 help = "Run the test suite, the caller-compatibility integration tests included"

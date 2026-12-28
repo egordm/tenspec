@@ -164,8 +164,8 @@ uv run --only-group docs poe docs
 includes reading one caller file with ty, Pyright and Pyrefly. `poe docs` builds the
 documentation site into `artifacts/docs/html`, using the documentation dependencies alone.
 
-Releases are prepared with `scripts/public_release.py` from the maintainers' repository. A pull
-request on the public repository is welcome, and it is taken over there first.
+A pull request is welcome. The maintainers take it into their own repository first, and it goes out
+with the next release.
 
 A published release uploads the wheel and the source archive to PyPI. Its tag must name the
 package version, as `v0.1.0` names `0.1.0`, and a tag that does not stops the build.
