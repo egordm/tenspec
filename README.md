@@ -21,7 +21,7 @@ pip install "tenspec[numpy]"   # or: uv add "tenspec[numpy]"
 Name the array library you need as an extra: `numpy` or `torch`. `import tenspec` loads neither
 one.
 
-This is an early release, at version 0.2.2, and the interface can change before version 1.0. It
+This is an early release, at version 0.2.3, and the interface can change before version 1.0. It
 needs Python 3.13 or newer. The tested interpreter and array-library combinations are in
 [the support matrix](docs/type-checkers.md#the-measured-support-matrix).
 
@@ -136,7 +136,7 @@ Value error, expected features=4, but the array has features=5, with {'rows': 3,
 ```
 
 **Write `from typing import Literal as Shape`.** `tenspec.Shape` is a public re-export of
-`typing.Literal` and works at run time, but Ruff 0.16.6 does not follow it. See
+`typing.Literal` and works at run time, but Ruff 0.17.8 does not follow it. See
 [Ruff and the `Shape` alias](docs/type-checkers.md#ruff-and-the-shape-alias).
 
 ## Documentation
@@ -163,6 +163,9 @@ uv run --only-group docs poe docs
 `poe check` runs lint, format-check, the strict type check and the whole test suite, which
 includes reading one caller file with ty, Pyright and Pyrefly. `poe docs` builds the
 documentation site into `artifacts/docs/html`, using the documentation dependencies alone.
+
+A pull request is welcome. The maintainers take it into their own repository first, and it goes out
+with the next release.
 
 A published release uploads the wheel and the source archive to PyPI. Its tag must name the
 package version, as `v0.1.0` names `0.1.0`, and a tag that does not stops the build.

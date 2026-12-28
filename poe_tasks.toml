@@ -36,8 +36,13 @@ sequence = ["lint", "format-check", "typecheck", "quality", "test"]
 default_item_type = "ref"
 
 [tool.poe.tasks.check-full]
-help = "Commit + CI gate: same as check for a single-package project; add integration tests as they land."
+help = "Commit gate: same as check for a single-package project; add integration tests as they land."
 sequence = ["lint", "format-check", "typecheck", "quality", "test"]
+default_item_type = "ref"
+
+[tool.poe.tasks.check-release]
+help = "CI gate, without quality: that judges one change against main, and a release squashes many."
+sequence = ["lint", "format-check", "typecheck", "test"]
 default_item_type = "ref"
 
 [tool.poe.tasks.quality-inventory]

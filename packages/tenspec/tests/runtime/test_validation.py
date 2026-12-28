@@ -271,6 +271,15 @@ class ObservedArray(np.ndarray):
         """
         raise AssertionError("the check read the array before refusing the declaration")
 
+    @shape.setter
+    def shape(self, _value: object) -> None:
+        """Fail like the read, because the base attribute is writable.
+
+        Raises:
+            AssertionError: whenever the check writes the shape.
+        """
+        raise AssertionError("the check wrote the array before refusing the declaration")
+
 
 def test_declaration_refused_before_the_array_is_read_when_variable_bound_excludes_family(
     bindings: Bindings,

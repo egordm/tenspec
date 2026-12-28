@@ -48,7 +48,7 @@ expanded form carries Tenspec's internal declaration rather than anything a call
 argument, as `Shape["rows features"]`.
 
 Write `from typing import Literal as Shape` in your own code. The re-export works at run time,
-but Ruff 0.16.6 does not follow it and reports a false diagnostic against the shape text. See
+but Ruff 0.17.8 does not follow it and reports a false diagnostic against the shape text. See
 [Ruff and the `Shape` alias](type-checkers.md#ruff-and-the-shape-alias).
 
 ## Common operations

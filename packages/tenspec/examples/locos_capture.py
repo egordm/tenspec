@@ -1,9 +1,9 @@
 """LOCOS: a capture boundary, and related measurement fields.
 
-A demonstration against the real operand relationships of
-`packages/skllm/src/skllm/attribution/locos/torch.py` and `.../locos/models.py` at Nightjar
-476e2743. No consumer file is read at run time and no consumer file changes. The numerical
-bodies are the smallest work that shows the declarations fit the real boundary.
+A demonstration of the operand relationships of an attention attribution. The projection and
+the captured operands share their head, key and hidden axes, and the measurement fields of one
+record share theirs, so each boundary states them once. The numerical bodies are the smallest
+work that shows the declarations fit such a boundary.
 
 Run it with `uv run python packages/tenspec/examples/locos_capture.py`.
 """
