@@ -53,7 +53,7 @@ blanket-ignore-comment = "error"
 # One pytest run over the member's tests, the integration tests included. Those start three
 # checker processes, and nothing here deselects them. `importlib` import mode avoids needing
 # __init__.py in tests/ trees.
-testpaths = ["packages", "tests/checks"]
+testpaths = ["packages", "tests/checks", "tests/scripts"]
 addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
 filterwarnings = ["error"]
 # Importlib mode needs the repository root to import the local checks package.

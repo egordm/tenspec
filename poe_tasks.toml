@@ -4,23 +4,23 @@
 
 [tool.poe.tasks.lint]
 help = "Lint all packages with ruff"
-cmd = "ruff check packages docs checks tests"
+cmd = "ruff check packages docs checks tests scripts"
 
 [tool.poe.tasks.lint-fix]
 help = "Lint all packages and apply ruff's safe fixes"
-cmd = "ruff check --fix packages docs checks tests"
+cmd = "ruff check --fix packages docs checks tests scripts"
 
 [tool.poe.tasks.format]
 help = "Format all packages with ruff"
-cmd = "ruff format packages docs checks tests"
+cmd = "ruff format packages docs checks tests scripts"
 
 [tool.poe.tasks.format-check]
 help = "Check formatting across all packages without writing"
-cmd = "ruff format --check packages docs checks tests"
+cmd = "ruff format --check packages docs checks tests scripts"
 
 [tool.poe.tasks.typecheck]
 help = "Type-check all packages with ty"
-cmd = "ty check packages docs checks tests"
+cmd = "ty check packages docs checks tests scripts"
 
 [tool.poe.tasks.test]
 help = "Run the test suite, the caller-compatibility integration tests included"
@@ -36,8 +36,13 @@ sequence = ["lint", "format-check", "typecheck", "quality", "test"]
 default_item_type = "ref"
 
 [tool.poe.tasks.check-full]
-help = "Commit + CI gate: same as check for a single-package project; add integration tests as they land."
+help = "Commit gate: same as check for a single-package project; add integration tests as they land."
 sequence = ["lint", "format-check", "typecheck", "quality", "test"]
+default_item_type = "ref"
+
+[tool.poe.tasks.check-release]
+help = "CI gate, without quality: that judges one change against main, and a release squashes many."
+sequence = ["lint", "format-check", "typecheck", "test"]
 default_item_type = "ref"
 
 [tool.poe.tasks.quality-inventory]

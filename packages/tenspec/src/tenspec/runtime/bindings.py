@@ -1,6 +1,6 @@
 """The dimension, dtype and device facts of one validation boundary."""
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from types import MappingProxyType
@@ -150,7 +150,7 @@ ACTIVE_BINDINGS: ContextVar[Bindings | None] = ContextVar("tenspec_bindings", de
 
 
 @contextmanager
-def validation_scope(*, bindings: Bindings | None = None) -> Iterator[Bindings]:
+def validation_scope(*, bindings: Bindings | None = None) -> Generator[Bindings]:
     """Open one boundary with fresh bindings, and restore the previous scope on exit.
 
     The previous scope returns after success and after failure alike. Integration may

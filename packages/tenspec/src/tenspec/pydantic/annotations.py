@@ -253,7 +253,7 @@ def prepare_union(arms: tuple[Any, ...], *, entered: frozenset[Any] = frozenset(
     if len(tensor_arms) <= 1:
         return functools.reduce(operator.or_, prepared)
     candidates = [Annotated[arm, WrapValidator(validate_union_arm)] for arm in prepared]
-    union = functools.reduce(operator.or_, candidates)
+    union: Any = functools.reduce(operator.or_, candidates)
     return Annotated[union, AfterValidator(commit_union_candidate)]
 
 
@@ -277,7 +277,7 @@ def prepare_alias(alias: TypeAliasType, supplied: tuple[Any, ...]) -> Any:
         raise AnnotationError(
             f"{alias.__name__} needs a shape, such as {alias.__name__}[Shape['rows cols']]"
         )
-    base = body[0]
+    base: Any = body[0]
     shape_argument, *constraints = supplied
     dtype_variable, device, transforms, properties = declared_constraints(
         alias, declaration, constraints

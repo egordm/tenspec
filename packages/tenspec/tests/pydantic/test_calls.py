@@ -4,7 +4,7 @@ import gc
 import threading
 import weakref
 from collections.abc import Callable
-from typing import Annotated, Self
+from typing import Annotated, Self, cast
 from typing import Literal as Shape
 
 import numpy as np
@@ -58,7 +58,7 @@ class Broken(Scale):
     @checked
     def fit(cls, values: Float[Shape["*batch time"]], *, floor: float = 1e-3) -> Self:
         # A deliberate caller error: the runtime refusal is what this class proves.
-        return Scale(float(values.mean()) + floor)  # ty: ignore[invalid-return-type]
+        return cast("Self", Scale(float(values.mean()) + floor))
 
 
 def test_default_used_when_shapes_match() -> None:

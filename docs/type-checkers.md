@@ -14,7 +14,7 @@ feature it does not exercise is untested there.
 
 | Checker | Version measured | Setting the run needs |
 |---|---|---|
-| ty | 0.0.78 | none |
+| ty | 1.5.0 | none |
 | Pyright | 1.1.411 | `enableExperimentalFeatures` |
 | Pyrefly | 1.2.0 | `--preset default`, because `basic` reports nothing |
 
@@ -35,10 +35,10 @@ Pyrefly accepts the tuple spelling, which is the one the caller file uses.
 ## Ruff and the `Shape` alias
 
 `tenspec.Shape` is a public re-export of `typing.Literal`, and it works at run time. Ruff
-0.16.6 and 0.16.10 do not follow the re-export, so they read the shape text as a forward annotation and
-reports a false diagnostic against it:
+0.16.6, 0.16.10 and 0.17.8 do not follow the re-export, so they read the shape text as a forward
+annotation and report a false diagnostic against it:
 
-| Shape written as | Ruff 0.16.6 and 0.16.10 report |
+| Shape written as | Ruff 0.16.6, 0.16.10 and 0.17.8 report |
 |---|---|
 | `from tenspec import Shape`, one axis name | `F821 Undefined name` |
 | `from tenspec import Shape`, several axes | `F722 Syntax error in forward annotation` |
@@ -77,4 +77,4 @@ which no measurement covers.
 | NumPy | 2.5.2 |
 | Torch | 2.14.0 |
 | pydantic | 2.13.5 |
-| Ruff | 0.16.6 |
+| Ruff | 0.17.8 |

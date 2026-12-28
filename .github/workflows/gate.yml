@@ -1,7 +1,7 @@
-# The commit/CI gate: lint + format + typecheck + the full test suite (`poe check-full`). This
-# template leaves GitHub Actions off by convention: pre-commit is the live, enforced gate on
-# every commit. This workflow stays small and standard as an optional CI backstop, for a project
-# that wants one on top of pre-commit.
+# The CI gate: lint + format + typecheck + the full test suite (`poe check-release`). The quality
+# checks judge one change against main, which happens before each merge in the maintainers'
+# repository. A release squashes many changes, so they do not run here. This workflow stays small
+# and standard, as a backstop on top of pre-commit, which is the gate on every commit.
 name: gate
 
 on:
@@ -12,16 +12,13 @@ on:
 
 jobs:
   gate:
-    name: poe check-full (lint + type + test)
+    name: poe check-release (lint + type + test)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          # The quality checks compare the change with origin/main, so the history must be present.
-          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v3
@@ -32,5 +29,5 @@ jobs:
         # --frozen needs a committed uv.lock; `uv sync` writes it locally, commit it once.
         run: uv sync --frozen
 
-      - name: Run the full gate
-        run: uv run --no-sync poe check-full
+      - name: Run the release gate
+        run: uv run --no-sync poe check-release

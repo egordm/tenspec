@@ -20,3 +20,6 @@ dist/
 
 # Retained release evidence (visible, never committed)
 artifacts/
+
+# Worktrees
+/.claude/worktrees/
